@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>shivam- Healthcare Digital Twins: Integrating Wearable Sensing, Artificial Intelligence, and Predictive Modeling for Precision Medicine</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- CSS stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-mode">
+    <div class="app-container">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>SHIVAM</h1>
+                    <span class="sub-brand">HEALTH DIGITAL TWIN</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="section-title">PATIENT REGISTRY</div>
+                <ul id="patient-list" class="patient-list">
+                    <!-- Loaded dynamically via JS -->
+                    <div class="loader-container">
+                        <div class="loader-spinner"></div>
+                    </div>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-status-card">
+                    <i class="fa-solid fa-circle-check status-ok"></i>
+                    <div class="status-details">
+                        <span class="status-label">AI Engine Status</span>
+                        <span class="status-value">Active & Scoring</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- MAIN DASHBOARD -->
+        <main class="main-content">
+            
+            <!-- HEADER -->
+            <header class="dashboard-header">
+                <div class="patient-profile-summary">
+                    <div class="patient-avatar" id="header-patient-avatar">--</div>
+                    <div class="patient-info">
+                        <div class="patient-name-container">
+                            <h2 id="patient-name">Select a Patient</h2>
+                            <span class="patient-badge" id="patient-profile-type">--</span>
+                        </div>
+                        <p class="patient-meta">
+                            Age: <span id="patient-age">--</span> | Sex: <span id="patient-sex">--</span> | ID: <span id="patient-uuid">--</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="stream-status-container">
+                    <div class="stream-pulse pulse-searching" id="stream-pulse"></div>
+                    <span class="stream-status-text" id="stream-status-text">Disconnected</span>
+                </div>
+            </header>
+            
+            <div class="dashboard-grid">
+                
+                <!-- ROW 1: AI PREDICTIVE RISK SCORES -->
+                <section class="dashboard-row card-row">
+                    <div class="card risk-card highlight-card">
+                        <div class="card-glow"></div>
+                        <div class="risk-circle-container">
+                            <svg class="progress-ring" width="100" height="100">
+                                <circle class="progress-ring__background" cx="50" cy="50" r="42"/>
+                                <circle class="progress-ring__bar" id="health-index-ring" cx="50" cy="50" r="42"/>
+                            </svg>
+                            <div class="risk-value" id="health-index-value">0%</div>
+                        </div>
+                        <div class="risk-meta">
+                            <h3>Overall Health Twin Index</h3>
+                            <p>Combined bio-state index</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card risk-card">
+                        <div class="card-glow"></div>
+                        <div class="risk-circle-container">
+                            <svg class="progress-ring" width="100" height="100">
+                                <circle class="progress-ring__background" cx="50" cy="50" r="42"/>
+                                <circle class="progress-ring__bar danger-color" id="cv-stress-ring" cx="50" cy="50" r="42"/>
+                            </svg>
+                            <div class="risk-value" id="cv-stress-value">0%</div>
+                        </div>
+                        <div class="risk-meta">
+                            <h3>Cardiovascular Stress</h3>
+                            <p>HR & BP demand index</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card risk-card">
+                        <div class="card-glow"></div>
+                        <div class="risk-circle-container">
+                            <svg class="progress-ring" width="100" height="100">
+                                <circle class="progress-ring__background" cx="50" cy="50" r="42"/>
+                                <circle class="progress-ring__bar warning-color" id="hypoxia-risk-ring" cx="50" cy="50" r="42"/>
+                            </svg>
+                            <div class="risk-value" id="hypoxia-risk-value">0%</div>
+                        </div>
+                        <div class="risk-meta">
+                            <h3>Hypoxia Risk</h3>
+                            <p>Oxygen & respiration risk</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card risk-card">
+                        <div class="card-glow"></div>
+                        <div class="risk-circle-container">
+                            <svg class="progress-ring" width="100" height="100">
+                                <circle class="progress-ring__background" cx="50" cy="50" r="42"/>
+                                <circle class="progress-ring__bar secondary-color" id="fatigue-score-ring" cx="50" cy="50" r="42"/>
+                            </svg>
+                            <div class="risk-value" id="fatigue-score-value">0%</div>
+                        </div>
+                        <div class="risk-meta">
+                            <h3>Metabolic Fatigue</h3>
+                            <p>Autonomic strain & temp load</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- ROW 2: REAL-TIME TELEMETRY STATS -->
+                <section class="telemetry-grid">
+                    
+                    <!-- HEART RATE CARD -->
+                    <div class="card metric-card" id="card-hr">
+                        <div class="metric-header">
+                            <span class="metric-label"><i class="fa-solid fa-heartbeat animate-pulse"></i> HEART RATE</span>
+                            <span class="metric-trend text-neutral" id="trend-hr"><i class="fa-solid fa-minus"></i> Stable</span>
+                        </div>
+                        <div class="metric-value-container">
+                            <span class="metric-number" id="val-hr">--</span>
+                            <span class="metric-unit">BPM</span>
+                        </div>
+                        <div class="metric-bar-bg">
+                            <div class="metric-bar-fill" id="bar-hr" style="width: 0%;"></div>
+                        </div>
+                        <div class="metric-bounds">Range: 50 - 100 BPM</div>
+                    </div>
+                    
+                    <!-- SpO2 CARD -->
+                    <div class="card metric-card" id="card-spo2">
+                        <div class="metric-header">
+                            <span class="metric-label"><i class="fa-solid fa-wind"></i> BLOOD OXYGEN</span>
+                            <span class="metric-trend text-neutral" id="trend-spo2"><i class="fa-solid fa-minus"></i> Stable</span>
+                        </div>
+                        <div class="metric-value-container">
+                            <span class="metric-number" id="val-spo2">--</span>
+                            <span class="metric-unit">% SpO<sub>2</sub></span>
+                        </div>
+                        <div class="metric-bar-bg">
+                            <div class="metric-bar-fill" id="bar-spo2" style="width: 0%;"></div>
+                        </div>
+                        <div class="metric-bounds">Range: 95 - 100 %</div>
+                    </div>
+                    
+                    <!-- BLOOD PRESSURE CARD -->
+                    <div class="card metric-card" id="card-bp">
+                        <div class="metric-header">
+                            <span class="metric-label"><i class="fa-solid fa-droplet"></i> BLOOD PRESSURE</span>
+                            <span class="metric-trend text-neutral" id="trend-bp"><i class="fa-solid fa-minus"></i> Stable</span>
+                        </div>
+                        <div class="metric-value-container">
+                            <span class="metric-number" id="val-bp">--/--</span>
+                            <span class="metric-unit">mmHg</span>
+                        </div>
+                        <div class="metric-bar-bg">
+                            <div class="metric-bar-fill" id="bar-bp" style="width: 0%;"></div>
+                        </div>
+                        <div class="metric-bounds">Range: 90/60 - 120/80 mmHg</div>
+                    </div>
+                    
+                    <!-- SKIN TEMPERATURE CARD -->
+                    <div class="card metric-card" id="card-temp">
+                        <div class="metric-header">
+                            <span class="metric-label"><i class="fa-solid fa-thermometer-half"></i> SKIN TEMPERATURE</span>
+                            <span class="metric-trend text-neutral" id="trend-temp"><i class="fa-solid fa-minus"></i> Stable</span>
+                        </div>
+                        <div class="metric-value-container">
+                            <span class="metric-number" id="val-temp">--</span>
+                            <span class="metric-unit">°C</span>
+                        </div>
+                        <div class="metric-bar-bg">
+                            <div class="metric-bar-fill" id="bar-temp" style="width: 0%;"></div>
+                        </div>
+                        <div class="metric-bounds">Range: 36.1 - 37.2 °C</div>
+                    </div>
+                </section>
+                
+                <!-- ROW 3: CHARTS -->
+                <section class="charts-row">
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-chart-line"></i> Cardiovascular Telemetry Track</h3>
+                            <span class="chart-subtitle">Heart Rate (BPM) & Blood Pressure (mmHg)</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="cardioChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-chart-area"></i> Respiratory & Thermal Track</h3>
+                            <span class="chart-subtitle">Oxygen Saturation (%) & Skin Temperature (°C)</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="respChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- ROW 4: AI FORECAST & PRECISION MEDICINE AND ALERTS -->
+                <section class="insights-row">
+                    <!-- AI INSIGHTS & RECOMMENDATIONS -->
+                    <div class="card insights-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-brain"></i> AI Predictive Engine & Precision Guidance</h3>
+                        </div>
+                        <div class="insights-content">
+                            <div class="forecast-box">
+                                <h4><i class="fa-solid fa-clock-rotate-left"></i> Next-4-Hour Physiological Trend Forecast</h4>
+                                <p id="ai-forecast-text">Gathering streaming data points to compile slope projection...</p>
+                                <div class="prediction-stats-grid">
+                                    <div class="pred-stat">
+                                        <span class="pred-label">Projected HR</span>
+                                        <span class="pred-val" id="pred-hr">--</span>
+                                    </div>
+                                    <div class="pred-stat">
+                                        <span class="pred-label">Projected SpO2</span>
+                                        <span class="pred-val" id="pred-spo2">--</span>
+                                    </div>
+                                    <div class="pred-stat">
+                                        <span class="pred-label">Projected Health</span>
+                                        <span class="pred-val" id="pred-health">--</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="recommendations-box">
+                                <h4><i class="fa-solid fa-wand-magic-sparkles"></i> Personalized Precision Medicine Recommendations</h4>
+                                <ul class="recs-list" id="recs-list">
+                                    <li>Awaiting telemetry ingestion to calculate clinical suggestions.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- ACTIVE PHYSIOLOGICAL ALERTS FEED -->
+                    <div class="card alerts-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-bell"></i> Active Physiological Alerts</h3>
+                            <button class="clear-alerts-btn" id="clear-alerts">Clear History</button>
+                        </div>
+                        <div class="alerts-feed-wrapper">
+                            <table class="alerts-table">
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Metric</th>
+                                        <th>Severity</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="alerts-log">
+                                    <tr class="no-alerts">
+                                        <td colspan="4">No critical alerts logged for this digital twin.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                
+            </div>
+        </main>
+        
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints
+venv/
+.venv/
+env/
+Active/
+
+# Databases
+*.db
+backend/healthcare_twin.db
+
+# IDEs and local config
+.vscode/
+.idea/
+.project
+.pydevproject
+
+# Operating System files
+.DS_Store
+Thumbs.db
+desktop.ini

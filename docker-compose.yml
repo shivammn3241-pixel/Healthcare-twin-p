@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    container_name: health_twin_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app/backend
+    restart: unless-stopped
+
+  simulator:
+    build: .
+    container_name: health_twin_simulator
+    command: python -m simulator.generator
+    depends_on:
+      - backend
+    environment:
+      - SERVER_URL=http://backend:8000/api/v1/telemetry
+    restart: unless-stopped
